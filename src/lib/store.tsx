@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react' ;
 
 export interface ProgressState {
   completedTopics: string[];
@@ -10,9 +10,9 @@ export interface ProgressState {
   animationsOn: boolean;
 }
 
-const KEY = 'lg-progress-v1';
-const PLAN_KEY = 'lg-plan-v1';
-const THEME_KEY = 'lg-theme';
+const KEY = 'lg-progress-v1' ;
+const PLAN_KEY = 'lg-plan-v1' ;
+const THEME_KEY = 'lg-theme' ;
 
 function loadProgress(): ProgressState {
   try {
@@ -35,7 +35,7 @@ export function loadPlan(): PlanState {
     const raw = localStorage.getItem(PLAN_KEY);
     if (raw) return JSON.parse(raw) as PlanState;
   } catch { /* ignore */ }
-  return { days: 60, hoursPerDay: 4, minutesPerDay: 0, restDays: [5], examDate: '', startDate: new Date().toISOString().slice(0, 10) };
+  return { days: 60, hoursPerDay: 4, minutesPerDay: 0, restDays: [5], examDate: '' , startDate: new Date().toISOString().slice(0, 10) };
 }
 export function savePlan(p: PlanState) { localStorage.setItem(PLAN_KEY, JSON.stringify(p)); }
 
@@ -60,7 +60,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const completeTopic = (topicId: string) => {
     if (progress.completedTopics.includes(topicId)) return false;
     setProgress(p => ({ ...p, completedTopics: [...p.completedTopics, topicId], xp: p.xp + 50 }));
-    setLastReward('টপিক সম্পূর্ণ! +50 XP');
+    setLastReward('টপিক সম্পূর্ণ! +50 XP' );
     return true;
   };
   const addXp = (n: number, why: string) => {
@@ -87,13 +87,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 }
 export function useProgress() {
   const c = useContext(ProgressCtx);
-  if (!c) throw new Error('useProgress outside provider');
+  if (!c) throw new Error('useProgress outside provider' );
   return c;
 }
 
 export function getTheme(): 'light' | 'dark' {
   const saved = localStorage.getItem(THEME_KEY);
-  if (saved === 'dark' || saved === 'light') return saved;
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (saved === 'dark' || saved === 'light' ) return saved;
+  return window.matchMedia?.('(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light' ;
 }
-export function saveTheme(t: 'light' | 'dark') { localStorage.setItem(THEME_KEY, t); }
+export function saveTheme(t: 'light' | 'dark' ) { localStorage.setItem(THEME_KEY, t); }

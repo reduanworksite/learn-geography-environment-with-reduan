@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type MouseEvent } from 'react' ;
 
 /** SaaS motion system — lightweight, no extra dependency.
  *  One easing curve + duration scale live in index.css (.reveal, .page-enter,
@@ -9,13 +9,13 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type M
 
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)' ).matches,
   );
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)' );
     const on = () => setReduced(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    mq.addEventListener('change' , on);
+    return () => mq.removeEventListener('change' , on);
   }, []);
   return reduced;
 }
@@ -25,13 +25,13 @@ export function useReducedMotion(): boolean {
 export function Reveal({
   children,
   delay = 0,
-  variant = 'up',
-  className = '',
+  variant = 'up' ,
+  className = '' ,
   style,
 }: {
   children: ReactNode;
   delay?: number;
-  variant?: 'up' | 'left' | 'scale' | 'none';
+  variant?: 'up' | 'left' | 'scale' | 'none' ;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -40,7 +40,7 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)' ).matches) {
       setVisible(true);
       return;
     }
@@ -56,7 +56,7 @@ export function Reveal({
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const cls = variant === 'none' ? '' : `reveal reveal-${variant} ${visible ? 'is-visible' : ''}`;
+  const cls = variant === 'none' ? '' : `reveal reveal-${variant} ${visible ? 'is-visible' : '' }`;
   return (
     <div ref={ref} className={`${cls} ${className}`} style={{ transitionDelay: `${delay}ms`, ...style }}>
       {children}
@@ -67,10 +67,10 @@ export function Reveal({
 /** Animated number that counts up from 0 to `value` once visible. */
 export function CountUp({
   value,
-  prefix = '',
-  suffix = '',
+  prefix = '' ,
+  suffix = '' ,
   duration = 900,
-  className = '',
+  className = '' ,
 }: {
   value: number;
   prefix?: string;

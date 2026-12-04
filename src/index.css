@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" ;
 
 :root {
   --forest-deep: #052e16;
@@ -13,13 +13,13 @@
 
 html { scroll-behavior: smooth; }
 body {
-  font-family: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  font-family: "Hind Siliguri" , "Noto Sans Bengali" , "Plus Jakarta Sans" , Inter, system-ui, sans-serif;
   background: var(--soft);
   color: #052e16;
   margin: 0;
 }
 .dark body { background: #0f172a; color: #f0fdf4; }
-.font-en { font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+.font-en { font-family: "Plus Jakarta Sans" , Inter, system-ui, sans-serif; }
 
 .glass {
   background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(240,253,244,.66));
@@ -50,7 +50,7 @@ body {
   overflow: hidden;
 }
 .card3d::before {
-  content: "";
+  content: "" ;
   position: absolute; inset: 0 0 auto 0; height: 4px;
   background: linear-gradient(90deg, #10b981, #86efac, #0284c7, #d4af37);
   opacity: 0; transition: opacity .45s ease;
@@ -131,11 +131,11 @@ body {
 .press { transition: transform var(--dur-fast) var(--ease-saas); }
 .press:active { transform: scale(.97); }
 .nav-link { position: relative; transition: background-color var(--dur-med) ease, color var(--dur-med) ease; }
-.nav-link::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: #10b981; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-med) var(--ease-saas); }
+.nav-link::after { content: "" ; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: #10b981; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-med) var(--ease-saas); }
 .nav-link:hover::after { transform: scaleX(1); }
 /* Smooth toggles / checkboxes */
-input[type="checkbox"] { transition: transform var(--dur-fast) var(--ease-saas); accent-color: #059669; }
-input[type="checkbox"]:active { transform: scale(1.25); }
+input[type="checkbox" ] { transition: transform var(--dur-fast) var(--ease-saas); accent-color: #059669; }
+input[type="checkbox" ]:active { transform: scale(1.25); }
 input, select, textarea { transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease; }
 
 /* Hero headline word-by-word entrance */
