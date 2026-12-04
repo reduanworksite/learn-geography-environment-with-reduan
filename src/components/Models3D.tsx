@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react' ;
 import type { ReactNode } from 'react' ;
 import { Canvas, useFrame } from '@react-three/fiber' ;
-import { OrbitControls, Html } from '@react-three/drei' ;
+import { OrbitControls, Html, Bounds } from '@react-three/drei' ;
 import * as THREE from 'three' ;
 import { makeEarthTexture, useRealEarthTextures } from './Earth' ;
 import type { ModelKind } from '../data/topicModels' ;
@@ -378,13 +378,16 @@ function RingsModel({ labels }: Labels) {
       {rings.map((l, i) => {
         const inner = i * 0.55;
         const outer = inner + 0.5;
+        // spread labels around the circle so they never stack on one side
+        const angle = -0.6 + i * 1.15;
+        const r = outer + 0.6;
         return (
           <group key={i}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
               <ringGeometry args={[inner, outer, 40]} />
               <meshStandardMaterial color={PALETTE[i % PALETTE.length]} side={THREE.DoubleSide} transparent opacity={0.9} />
             </mesh>
-            <Lbl position={[outer + 0.45, 0.35, 0]}>{l}</Lbl>
+            <Lbl position={[Math.cos(angle) * r, 0.35, Math.sin(angle) * r]}>{l}</Lbl>
           </group>
         );
       })}
@@ -598,24 +601,33 @@ function ProjectionModel({ labels }: Labels) {
 }
 
 /* Building with three pillars (e.g. three organs of government) */
+/* Three separate government buildings side by side (e.g. White House, Capitol, Supreme Court) */
 function BuildingModel({ labels }: Labels) {
   const ref = useRef<THREE.Group>(null);
   useFrame((s) => { if (ref.current) ref.current.rotation.y = Math.sin(s.clock.elapsedTime * 0.15) * 0.2; });
-  const pillars = labels.slice(0, 3);
+  const buildings = labels.slice(0, 3);
   return (
     <group ref={ref}>
-      <mesh position={[0, -1.1, 0]}><boxGeometry args={[4.2, 0.3, 1.8]} /><meshStandardMaterial color="#94a3b8" /></mesh>
-      {pillars.map((l, i) => {
-        const x = -1.4 + i * 1.4;
+      <mesh position={[0, -1.1, 0]}><boxGeometry args={[5.4, 0.25, 1.6]} /><meshStandardMaterial color="#94a3b8" /></mesh>
+      {buildings.map((l, i) => {
+        const x = -1.8 + i * 1.8;
+        const domed = i === 1;
         return (
-          <group key={i}>
-            <mesh position={[x, 0, 0]}><cylinderGeometry args={[0.28, 0.32, 1.9, 12]} /><meshStandardMaterial color="#f8fafc" /></mesh>
-            <Lbl position={[x, 1.35, 0]}>{l}</Lbl>
+          <group key={i} position={[x, 0, 0]}>
+            <mesh position={[0, -0.9, 0]}><boxGeometry args={[1.3, 0.2, 1.1]} /><meshStandardMaterial color="#e2e8f0" /></mesh>
+            {[-0.42, 0, 0.42].map((cx) => (
+              <mesh key={cx} position={[cx, -0.25, 0.35]}><cylinderGeometry args={[0.09, 0.11, 1.1, 10]} /><meshStandardMaterial color="#f8fafc" /></mesh>
+            ))}
+            <mesh position={[0, 0.35, 0]}><boxGeometry args={[1.3, 0.16, 1.1]} /><meshStandardMaterial color="#166534" /></mesh>
+            {domed ? (
+              <mesh position={[0, 0.75, 0]}><sphereGeometry args={[0.45, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#f8fafc" /></mesh>
+            ) : (
+              <mesh position={[0, 0.7, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[0.85, 0.5, 4]} /><meshStandardMaterial color="#166534" /></mesh>
+            )}
+            <Lbl position={[0, domed ? 1.5 : 1.35, 0]}>{l}</Lbl>
           </group>
         );
       })}
-      <mesh position={[0, 1.15, 0]}><boxGeometry args={[4.2, 0.35, 1.8]} /><meshStandardMaterial color="#166534" /></mesh>
-      <mesh position={[0, 1.55, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[1.2, 0.6, 4]} /><meshStandardMaterial color="#166534" /></mesh>
     </group>
   );
 }
@@ -771,7 +783,9 @@ export function TopicModel3D({ kind, title, description, labels = [] }: { kind: 
           <Canvas camera={{ position: [0, 2.2, 6], fov: 45 }} dpr={[1, 1.75]} onCreated={({ gl }) => { if (!gl.getContext()) setFailed(true); }}>
             <ambientLight intensity={0.8} />
             <directionalLight position={[5, 5, 5]} intensity={1.4} />
-            <ModelSwitch kind={kind} labels={labels} />
+            <Bounds fit clip margin={1.2}>
+              <ModelSwitch kind={kind} labels={labels} />
+            </Bounds>
             <OrbitControls enableZoom enablePan />
           </Canvas>
         </div>
