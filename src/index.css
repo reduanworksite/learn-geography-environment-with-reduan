@@ -74,11 +74,12 @@ body {
 .btn-glow:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); box-shadow: 0 16px 36px -8px rgba(16,185,129,.75), inset 0 1px 0 rgba(255,255,255,.35); }
 .icon-chip {
   display: inline-flex; align-items: center; justify-content: center;
+  color: #047857;
   background: linear-gradient(135deg, #dcfce7, #a7f3d0);
   border: 1px solid rgba(16,185,129,.35);
   box-shadow: 0 6px 16px -6px rgba(16,185,129,.5), inset 0 1px 0 rgba(255,255,255,.8);
 }
-.dark .icon-chip { background: linear-gradient(135deg, #14532d, #064e3b); border-color: rgba(134,239,172,.35); }
+.dark .icon-chip { color: #86efac; background: linear-gradient(135deg, #14532d, #064e3b); border-color: rgba(134,239,172,.35); }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 .fade-up { animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both; }

@@ -4,14 +4,38 @@ import { SYLLABUS } from '../data/syllabus' ;
 import { EarthCanvas } from '../components/Earth' ;
 import { useProgress } from '../lib/store' ;
 
-const ICONS = ['' , '' , '' , '' , '' , '' , '' , '' , '' , '' , '' ];
+const svgProps = { width: 30, height: 30, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+const ICONS = [
+  // 1 Geomorphology — mountain
+  <svg key="m" {...svgProps}><path d="M3 20h18" /><path d="M5 20 10 6l3.5 7L16 9l3 11" /></svg>,
+  // 2 Climatology — cloud with rain
+  <svg key="c" {...svgProps}><path d="M17.5 18a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.62A4 4 0 0 0 7 18h10.5Z" /><path d="M8 21l-1 2M12 21l-1 2M16 21l-1 2" /></svg>,
+  // 3 Economic Geography — sprout
+  <svg key="s" {...svgProps}><path d="M12 21v-8" /><path d="M12 13c0-4 3-6 8-6 0 4-3 6-8 6Z" /><path d="M12 13c0-4-3-6-8-6 0 4 3 6 8 6Z" /></svg>,
+  // 4 Practical Geography II — compass
+  <svg key="cp" {...svgProps}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></svg>,
+  // 5 Sociology of Bangladesh — people
+  <svg key="p" {...svgProps}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5" /><circle cx="17" cy="9" r="2.5" /><path d="M16 15.2c2.6.3 4.7 1.8 5.5 4.8" /></svg>,
+  // 6 Political Organization UK/USA — landmark
+  <svg key="l" {...svgProps}><path d="M3 21h18" /><path d="M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9" /><path d="m12 3 9 5H3l9-5Z" /></svg>,
+  // 7 Economy of Bangladesh — trending chart
+  <svg key="e" {...svgProps}><path d="M3 3v18h18" /><path d="m7 14 4-4 3 3 5-6" /><path d="M15 7h4v4" /></svg>,
+  // 8 Functional English — pen
+  <svg key="pe" {...svgProps}><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z" /><path d="m15 5 4 4" /></svg>,
+  // 9 Applied ICT — laptop
+  <svg key="la" {...svgProps}><rect x="4" y="5" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></svg>,
+  // 10 ICT Practical — monitor
+  <svg key="mo" {...svgProps}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M9 20h6M12 16v4" /></svg>,
+  // 11 Viva-voce — graduation cap
+  <svg key="g" {...svgProps}><path d="m12 4 10 4-10 4L2 8l10-4Z" /><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /><path d="M22 8v6" /></svg>,
+];
 
 export function SubjectCard({ s, i }: { s: (typeof SYLLABUS.subjects)[number]; i: number }) {
   return (
     <Reveal delay={i * 70}>
     <article className="card3d glass rounded-3xl p-5" >
       <div className="flex items-start justify-between" >
-        <span className="icon-chip h-14 w-14 rounded-2xl text-3xl floaty" style={{ animationDelay: `${i * 0.3}s`}}>{ICONS[i]}</span>
+        <span className="icon-chip flex h-14 w-14 items-center justify-center rounded-2xl floaty" style={{ animationDelay: `${i * 0.3}s`}}>{ICONS[i]}</span>
         <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100" >
           {s.topics.length} টপিক • PROVISIONAL
         </span>
