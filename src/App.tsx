@@ -70,7 +70,7 @@ function Shell() {
         <Intro onDone={() => setShowIntro(false)} />
       ) : (
         <>
-          <header className="sticky top-0 z-50 glass shadow-lg shadow-emerald-950/10">
+          <header className="header-solid sticky top-0 z-50 shadow-lg shadow-emerald-950/10">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
               <a href="#/" className="flex items-center gap-2">
                 <img src="./logo.svg" alt="logo" className="h-10 w-10" />

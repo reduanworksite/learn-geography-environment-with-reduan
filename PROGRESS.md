@@ -42,7 +42,7 @@
 - [ ] Phase 17: real Google Form + Sheet
 - [ ] Phase 18: monthly analytics + certificates
 - [ ] Phase 19–20: mobile optimization + full testing
-- [x] **LIVE (2026-12-04):** Published to GitHub via browser fallback (connector create failed 403) — repo https://github.com/reduanworksite/learn-geography-environment-with-reduan, Pages (Actions) deploy succeeded, live URL verified loading (homepage + topic sub-01-t06).
+- [x] **Header fix (2026-12-04):** sticky header made fully opaque (`.header-solid`) — scrolled content no longer shows through it; verified in live visual check, fix pushed to main.
 
 ## Honest limitations of this prototype
 
