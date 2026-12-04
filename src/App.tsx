@@ -54,6 +54,13 @@ function Shell() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => getTheme());
   const [showIntro, setShowIntro] = useState(() => !localStorage.getItem('lg-intro-seen'));
   const { progress } = useProgress();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -70,13 +77,13 @@ function Shell() {
         <Intro onDone={() => setShowIntro(false)} />
       ) : (
         <>
-          <header className="header-solid sticky top-0 z-50 shadow-lg shadow-emerald-950/10">
+          <header className={`header-solid header-enter sticky top-0 z-50 shadow-lg shadow-emerald-950/10 ${scrolled ? 'header-scrolled' : ''}`}>
             <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
-              <a href="#/" className="flex items-center gap-2">
+              <a href="#/" className="logo-motion flex items-center gap-2">
                 <img src="./logo.svg" alt="logo" className="h-10 w-10" />
                 <span className="font-bold leading-tight">Learn Geography &amp;<br className="hidden md:block" /> Environment <span className="text-emerald-700">with Reduan</span></span>
               </a>
-              <nav className="ml-auto flex flex-wrap items-center gap-1 text-sm font-semibold">
+              <nav className="site-nav ml-auto flex flex-wrap items-center gap-1 text-sm font-semibold">
                 <a href="#/" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🏠 Home</a>
                 <a href="#/dashboard" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">📊 Dashboard</a>
                 <a href="#/planner" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🗓️ Planner</a>
