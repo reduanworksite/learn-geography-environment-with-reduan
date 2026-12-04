@@ -117,8 +117,6 @@ function Shell() {
             <Reveal><div className="mx-auto max-w-7xl" >
               <p className="font-bold text-white" >Learn Geography &amp; Environment with Reduan</p>
               <p className="text-sm" >Developer: Reduan Hossain • জাতীয় বিশ্ববিদ্যালয়, গুরুদয়াল সরকারি কলেজ, কিশোরগঞ্জ • ভূগোল ও পরিবেশ বিভাগ • অনার্স ২য় বর্ষ • সেশন ২০২৪–২০২৫ • গ্রুপ B</p>
-              <p className="mt-1 text-sm" >দেখে শিখি, বুঝে পড়ি, জ্ঞানের পৃথিবী গড়ি। | Explore the Earth. Understand the Environment. Achieve Excellence.</p>
-              <p className="mt-2 text-xs text-emerald-300" > PROTOTYPE — সিলেবাস ও বিষয়বস্তু PROVISIONAL; অফিসিয়াল NU PDF যাচাই বাকি। {SYLLABUS.totals.subjects} বিষয় • {SYLLABUS.totals.topics} টপিক • ২টি সম্পূর্ণ পাঠ।</p>
             </div></Reveal>
           </footer>
         </>
