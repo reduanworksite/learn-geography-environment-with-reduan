@@ -4,16 +4,10 @@
 
 **Taglines:** EN — *Explore the Earth. Understand the Environment. Achieve Excellence.* · BN — *দেখে শিখি, বুঝে পড়ি, জ্ঞানের পৃথিবী গড়ি।*
 
-## ⚠️ PUBLISH BLOCKED (2026-12-04) — READ FIRST
+## ✅ LIVE (2026-12-04)
 
-Reduan approved publishing on 2026-12-04 and the polished prototype builds cleanly,
-but the GitHub connector **cannot create the repository**: `create_repository` returned
-`403 Resource not accessible by integration`. The Muse GitHub App lacks repository-creation
-access for this account, so the repo does NOT exist yet and nothing has been pushed.
-**Next step (parent agent): create the repo in the signed-in browser** (account
-`reduanworksite`) as `learn-geography-environment-with-reduan` (Public, main), then upload
-the files via the browser and enable GitHub Pages (Actions source). Do NOT claim the
-site is live until the Pages URL is verified loading.
+**Live site:** https://reduanworksite.github.io/learn-geography-environment-with-reduan/
+**Repo:** https://github.com/reduanworksite/learn-geography-environment-with-reduan (Public, main, GitHub Pages via GitHub Actions — deploy verified successful, homepage + topic page checked loading live on 2026-12-04.)
 
 This is a **Phase 01–07 prototype**, now live as a preview. **Everything labelled PROVISIONAL is provisional.** The full official National University
 B.Sc. (Honours) 2nd Year Geography & Environment syllabus PDF has NOT yet been retrieved.

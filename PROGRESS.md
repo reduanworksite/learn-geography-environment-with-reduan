@@ -1,6 +1,6 @@
 # PROGRESS — Learn Geography & Environment with Reduan (Prototype, Phases 01–07)
 
-**Updated:** 2026-12-04 · **Status:** Polished prototype builds cleanly; GitHub publish BLOCKED — connector `create_repository` returned 403 "Resource not accessible by integration". Repo does not exist yet; browser-upload fallback needed (parent agent). Phases 08+ pending.
+**Updated:** 2026-12-04 · **Status:** ✅ LIVE on GitHub Pages — https://reduanworksite.github.io/learn-geography-environment-with-reduan/ (repo https://github.com/reduanworksite/learn-geography-environment-with-reduan, deploy verified, homepage + topic page checked live). Phases 08+ pending.
 
 ## Per-subject checklist (11 subjects, 112 provisional topics)
 
@@ -42,7 +42,7 @@
 - [ ] Phase 17: real Google Form + Sheet
 - [ ] Phase 18: monthly analytics + certificates
 - [ ] Phase 19–20: mobile optimization + full testing
-- [ ] **BLOCKER (2026-12-04):** GitHub publish blocked — `create_repository` 403 "Resource not accessible by integration". Repo `learn-geography-environment-with-reduan` does not exist; needs browser creation + upload by parent agent, then Pages enable + live verification. Phase 21 approval already given by user.
+- [x] **LIVE (2026-12-04):** Published to GitHub via browser fallback (connector create failed 403) — repo https://github.com/reduanworksite/learn-geography-environment-with-reduan, Pages (Actions) deploy succeeded, live URL verified loading (homepage + topic sub-01-t06).
 
 ## Honest limitations of this prototype
 
