@@ -767,7 +767,7 @@ function ModelSwitch({ kind, labels }: { kind: ModelKind; labels: string[] }) {
 export function TopicModel3D({ kind, title, description, labels = [] }: { kind: ModelKind; title: string; description: string; labels?: string[] }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className="overflow-hidden rounded-2xl border border-emerald-200 dark:border-emerald-900" >
+    <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-emerald-200 dark:border-emerald-900" >
       <div className="flex items-center justify-between bg-emerald-700 px-4 py-2 text-white" >
         <span className="font-semibold" > {title}</span>
         <span className="text-xs opacity-80" >ঘুরান • জুম • রিসেট (ডান-ক্লিক ড্র্যাগ = প্যান)</span>
@@ -779,11 +779,11 @@ export function TopicModel3D({ kind, title, description, labels = [] }: { kind: 
           <p className="mt-2 text-sm" >{description}</p>
         </div>
       ) : (
-        <div style={{ height: 380 }} onError={() => setFailed(true)}>
+        <div style={{ height: 440 }} onError={() => setFailed(true)}>
           <Canvas camera={{ position: [0, 2.2, 6], fov: 45 }} dpr={[1, 1.75]} onCreated={({ gl }) => { if (!gl.getContext()) setFailed(true); }}>
             <ambientLight intensity={0.8} />
             <directionalLight position={[5, 5, 5]} intensity={1.4} />
-            <Bounds fit clip margin={1.2}>
+            <Bounds fit clip margin={1.05}>
               <ModelSwitch kind={kind} labels={labels} />
             </Bounds>
             <OrbitControls enableZoom enablePan />
