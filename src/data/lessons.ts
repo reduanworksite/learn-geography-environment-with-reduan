@@ -1,5 +1,11 @@
-// Two complete sample lessons for the prototype. All other 110 topics are
-// placeholders until their lessons are written (see PROGRESS.md).
+// Complete lessons for all 112 topics (2 original samples + 110 written
+// 2026-12-04). See PROGRESS.md.
+import type { ModelKind } from './topicModels' ;
+import { LESSONS_SUB01_SUB02 } from './lessons-sub01-sub02' ;
+import { LESSONS_SUB03_SUB04 } from './lessons-sub03-sub04' ;
+import { LESSONS_SUB05_SUB06 } from './lessons-sub05-sub06' ;
+import { LESSONS_SUB07_SUB08 } from './lessons-sub07-sub08' ;
+import { LESSONS_SUB09_SUB11 } from './lessons-sub09-sub11' ;
 export interface Lesson {
   id: string;
   subjectId: string;
@@ -17,7 +23,7 @@ export interface Lesson {
   keyTerms: { bn: string; en: string; meaning: string }[];
   misconceptions: string[];
   anim2d: { title: string; steps: { title: string; text: string }[] }[];
-  model3d: { title: string; kind: 'river'| 'monsoon' ; description: string };
+  model3d: { title: string; kind: ModelKind; description: string; labels?: string[] };
   questions: {
     oneWord: { q: string; a: string }[];
     mcq: { q: string; options: string[]; answer: number; explain: string }[];
@@ -314,6 +320,9 @@ export const LESSONS: Record<string, Lesson> = {
     ],
   },
 };
+
+// Merge the 110 lessons written 2026-12-04 (subjects 01-11) into LESSONS.
+Object.assign(LESSONS, LESSONS_SUB01_SUB02, LESSONS_SUB03_SUB04, LESSONS_SUB05_SUB06, LESSONS_SUB07_SUB08, LESSONS_SUB09_SUB11);
 
 export const XP_RULES = [
   { action: 'একটি টপিক সম্পূর্ণ করা' , xp: 50 },

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react' ;
 import { SYLLABUS } from '../data/syllabus' ;
 import { LESSONS } from '../data/lessons' ;
+import { TOPIC_MODELS } from '../data/topicModels' ;
 import { Anim2D } from '../components/Anim2D' ;
 import { TopicModel3D } from '../components/Models3D' ;
 import { useProgress } from '../lib/store' ;
@@ -22,14 +23,46 @@ export function TopicPage({ id }: { id: string }) {
   const prev = idx > 0 ? allTopics[idx - 1] : null;
   const next = idx >= 0 && idx < allTopics.length - 1 ? allTopics[idx + 1] : null;
 
-  if (!lesson || !subject || !topic) {
+  if (!subject || !topic) {
     return (
       <div>
         <nav className="text-sm opacity-70" > <a href="#/" className="underline" >Home</a> → টপিক</nav>
-        <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-6 dark:bg-amber-950" >
-          <h1 className="text-2xl font-bold" > এই টপিকের সম্পূর্ণ পাঠ এখনো তৈরি হয়নি</h1>
-          <p className="mt-2" >এটি প্রোটোটাইপের সীমা: শুধু ২টি টপিকের সম্পূর্ণ পাঠ আছে — <a className="text-emerald-700 underline" href="#/topic/sub-01-t06" >নদীর ক্ষয়, বহন ও সঞ্চয়</a> এবং <a className="text-emerald-700 underline" href="#/topic/sub-02-t04" >মৌসুমি বায়ু, আর্দ্রতা, মেঘ ও বৃষ্টিপাত</a>। বাকি ১১০টি টপিক Phase 08-এ তৈরি হবে।</p>
+        <div className="mt-4 rounded-2xl border p-6" >
+          <h1 className="text-2xl font-bold" >টপিকটি পাওয়া যায়নি</h1>
           <a href="#/" className="btn-motion mt-4 inline-block rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white" >← হোমে ফিরুন</a>
+        </div>
+      </div>
+    );
+  }
+
+  // Safety net: topic exists in the syllabus but its written lesson is not
+  // ready yet — still show the interactive 3D model from the mapping.
+  if (!lesson) {
+    const m = TOPIC_MODELS[id];
+    return (
+      <div>
+        <nav className="text-sm opacity-70" > <a href="#/" className="underline" >Home</a> → <a href={`#/subject/${subject.id}`} className="underline" >{subject.nameBn}</a> → {topic.titleBn}</nav>
+
+        <Reveal><header className="mt-3 rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-600 p-6 text-white" >
+          <p className="text-sm opacity-80" >{subject.nameBn} • {subject.code ?? 'কোড যাচাই বাকি' }</p>
+          <h1 className="mt-1 text-3xl font-bold" >{topic.titleBn}</h1>
+        </header></Reveal>
+
+        {m && (
+          <Reveal><section className="mt-8" >
+            <h2 className="text-xl font-bold" > ইন্টার‌্যাক্টিভ 3D মডেল (১টি)</h2>
+            <div className="mt-3" ><TopicModel3D kind={m.kind} title={m.title} description={m.description} labels={m.labels} /></div>
+          </section></Reveal>
+        )}
+
+        <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-6 dark:bg-amber-950" >
+          <h2 className="font-bold" > সম্পূর্ণ লিখিত পাঠ আসছে</h2>
+          <p className="mt-2 text-sm" >এই টপিকের সংজ্ঞা, বিশ্লেষণ, উদাহরণ, পরীক্ষার প্রশ্ন ও রেফারেন্সসহ সম্পূর্ণ লিখিত পাঠ এখনো তৈরি হয়নি — পরের ধাপে যুক্ত হবে। আপাতত উপরের 3D মডেলটি ঘুরিয়ে দেখো, আর সম্পূর্ণ পাঠ আছে এমন টপিকগুলো দেখতে <a className="text-emerald-700 underline" href="#/topic/sub-01-t06" >নদীর ক্ষয়, বহন ও সঞ্চয়</a> বা <a className="text-emerald-700 underline" href="#/topic/sub-02-t04" >মৌসুমি বায়ু, আর্দ্রতা, মেঘ ও বৃষ্টিপাত</a> খুলে দেখো।</p>
+        </div>
+
+        <div className="mt-8 flex justify-between gap-3" >
+          {prev ? <a href={`#/topic/${prev.t.id}`} className="glass rounded-2xl px-4 py-3 text-sm" >← পূর্ববর্তী: {prev.t.titleBn}</a> : <span />}
+          {next ? <a href={`#/topic/${next.t.id}`} className="glass rounded-2xl px-4 py-3 text-sm" >পরবর্তী: {next.t.titleBn} →</a> : <span />}
         </div>
       </div>
     );
@@ -75,7 +108,7 @@ export function TopicPage({ id }: { id: string }) {
       {/* 3D model */}
       <Reveal><section className="mt-8" >
         <h2 className="text-xl font-bold" > ইন্টার‌্যাক্টিভ 3D মডেল (১টি)</h2>
-        <div className="mt-3" ><TopicModel3D kind={lesson.model3d.kind} title={lesson.model3d.title} description={lesson.model3d.description} /></div>
+        <div className="mt-3" ><TopicModel3D kind={lesson.model3d.kind} title={lesson.model3d.title} description={lesson.model3d.description} labels={lesson.model3d.labels} /></div>
       </section></Reveal>
 
       {/* Detailed analysis */}
