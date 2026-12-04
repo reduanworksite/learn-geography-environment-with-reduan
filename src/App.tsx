@@ -9,7 +9,6 @@ import { Dashboard } from './pages/Dashboard' ;
 import { Planner } from './pages/Planner' ;
 import { TimerPage } from './pages/TimerPage' ;
 import { Rewards } from './pages/Rewards' ;
-import { SYLLABUS } from './data/syllabus' ;
 
 function useHashRoute(): string {
   const [hash, setHash] = useState(() => window.location.hash || '#/' );
