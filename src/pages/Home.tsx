@@ -162,7 +162,6 @@ export function Home() {
       {/* Subject cards */}
       <Reveal><section className="mt-10" id="subjects" >
         <h2 className="text-2xl font-bold" > আমার বিষয়সমূহ — ১১টি পত্র</h2>
-        <p className="text-sm opacity-70" >সিলেবাস PROVISIONAL — অফিসিয়াল PDF যাচাই বাকি। Group A বাদ দেওয়া হয়েছে।</p>
         <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3" >
           {SYLLABUS.subjects.map((s, i) => <SubjectCard key={s.id} s={s} i={i} />)}
         </div>
