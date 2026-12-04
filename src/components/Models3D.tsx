@@ -370,24 +370,24 @@ function TimelineModel({ labels }: Labels) {
 
 /* Concentric zones (e.g. Von Thünen rings) */
 function RingsModel({ labels }: Labels) {
-  const ref = useRef<THREE.Group>(null);
-  useFrame((_, d) => { if (ref.current) ref.current.rotation.y += d * 0.15; });
+  // No auto-rotation: labels are fixed at four compass points so they can
+  // never swing into each other (rotating Html labels orbit and collide).
   const rings = labels.slice(0, 4);
+  const angles = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
   return (
-    <group ref={ref}>
+    <group>
       {rings.map((l, i) => {
         const inner = i * 0.55;
         const outer = inner + 0.5;
-        // spread labels around the circle so they never stack on one side
-        const angle = -0.6 + i * 1.15;
-        const r = outer + 0.6;
+        const r = outer + 0.55;
+        const a = angles[i % 4];
         return (
           <group key={i}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
               <ringGeometry args={[inner, outer, 40]} />
               <meshStandardMaterial color={PALETTE[i % PALETTE.length]} side={THREE.DoubleSide} transparent opacity={0.9} />
             </mesh>
-            <Lbl position={[Math.cos(angle) * r, 0.35, Math.sin(angle) * r]}>{l}</Lbl>
+            <Lbl position={[Math.cos(a) * r, 0.35, Math.sin(a) * r]}>{l}</Lbl>
           </group>
         );
       })}
