@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { SYLLABUS } from '../data/syllabus';
 import { loadPlan, savePlan, type PlanState } from '../lib/store';
 import { useProgress } from '../lib/store';
+import { CountUp, Reveal } from '../lib/motion';
 
 const DAY_OPTIONS = [7, 15, 30, 45, 60, 90, 120, 180];
 
@@ -31,16 +32,16 @@ export function Planner() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold">🗓️ Flexible Study Planner</h1>
+      <Reveal><h1 className="text-3xl font-bold">🗓️ Flexible Study Planner</h1></Reveal>
       <p className="opacity-75">কোনো নির্দিষ্ট ৪ ঘণ্টার রুটিন চাপিয়ে দেওয়া হয় না — ৪ ঘণ্টা শুধু প্রাথমিক পরামর্শ। প্রতিদিন আলাদা সময়, বিশ্রামের দিন, সবকিছু বদলানো যায়।</p>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <div className="glass rounded-3xl p-6">
+        <Reveal><div className="glass rounded-3xl p-6">
           <h2 className="font-bold">⚙️ পরিকল্পনা সেটিংস</h2>
           <label className="mt-3 block text-sm font-semibold">প্রস্তুতির মেয়াদ (দিন)
             <div className="mt-1 flex flex-wrap gap-2">
               {DAY_OPTIONS.map(d => (
-                <button key={d} onClick={() => update({ days: d })} className={`rounded-full px-4 py-1.5 text-sm font-bold ${plan.days === d ? 'bg-emerald-600 text-white' : 'border border-emerald-600'}`}>{d}</button>
+                <button key={d} onClick={() => update({ days: d })} className={`btn-motion press rounded-full px-4 py-1.5 text-sm font-bold ${plan.days === d ? 'bg-emerald-600 text-white' : 'border border-emerald-600'}`}>{d}</button>
               ))}
               <input type="number" min={1} max={365} value={plan.days} onChange={e => update({ days: Math.max(1, Number(e.target.value) || 1) })} className="w-20 rounded-full border px-3 py-1.5 text-sm" aria-label="Custom days" />
               <span className="self-center text-xs opacity-60">কাস্টম দিন</span>
@@ -64,35 +65,36 @@ export function Planner() {
             <p className="text-sm font-semibold">বিশ্রামের দিন (সপ্তাহের বার) — ০ ঘণ্টার দিন অনুমোদিত</p>
             <div className="mt-1 flex flex-wrap gap-2">
               {['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'].map((d, i) => (
-                <button key={d} onClick={() => toggleRest(i)} className={`rounded-full px-3 py-1.5 text-sm ${plan.restDays.includes(i) ? 'bg-amber-500 text-white font-bold' : 'border'}`}>{d}{plan.restDays.includes(i) ? ' 😴' : ''}</button>
+                <button key={d} onClick={() => toggleRest(i)} className={`btn-motion press rounded-full px-3 py-1.5 text-sm ${plan.restDays.includes(i) ? 'bg-amber-500 text-white font-bold' : 'border'}`}>{d}{plan.restDays.includes(i) ? ' 😴' : ''}</button>
               ))}
             </div>
           </div>
-        </div>
+        </div></Reveal>
 
         <div className="space-y-4">
-          <div className="rounded-3xl bg-emerald-700 p-6 text-white">
+          <Reveal><div className="rounded-3xl bg-emerald-700 p-6 text-white">
             <h2 className="font-bold">📊 স্বয়ংক্রিয় হিসাব (Auto-calculated)</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>• মোট প্রস্তুতি: <b>{plan.days} দিন</b> • পড়ার দিন: <b>{studyDays} দিন</b> (বিশ্রাম {plan.restDays.length} বার/সপ্তাহ)</li>
               <li>• মোট উপলভ্য সময়: <b>{Math.floor(totalMinutes / 60)} ঘণ্টা {totalMinutes % 60} মিনিট</b></li>
-              <li>• বাকি টপিক: <b>{remaining}/{totalTopics}</b> • প্রতিদিন গড়ে: <b>{pacePerDay} টপিক/দিন</b></li>
+              <li>• বাকি টপিক: <b><CountUp value={remaining} />/{totalTopics}</b> • প্রতিদিন গড়ে: <b>{pacePerDay} টপিক/দিন</b></li>
               <li>• আনুমানিক সমাপ্তি: <b>{completion}</b></li>
               <li>• পরীক্ষার তারিখ: <b>{plan.examDate || 'সেট হয়নি'}</b></li>
             </ul>
             <p className="mt-3 text-xs text-emerald-100">সময় বাড়ালে/কমালে বা বিশ্রামের দিন বদলালে হিসাব নিজে থেকে বদলে যায়; সম্পূর্ণ অগ্রগতি সংরক্ষিত থাকে। কোনো টপিক নীরবে বাদ দেওয়া হয় না।</p>
-          </div>
-          <div className="glass rounded-3xl p-6">
+          </div></Reveal>
+          <Reveal delay={120}><div className="glass rounded-3xl p-6">
             <h2 className="font-bold">📅 পর্যায় (Phases — মেয়াদ অনুযায়ী স্বয়ংক্রিয়)</h2>
             <div className="mt-3 space-y-2">
               {phases.map(p => (
-                <div key={p.name} className="flex justify-between rounded-xl bg-emerald-50 px-4 py-2 text-sm dark:bg-emerald-950">
-                  <span className="font-semibold">{p.name}</span><span>{p.range} • {p.days} দিন</span>
+                <div key={p.name} className="rounded-xl bg-emerald-50 px-4 py-2 text-sm dark:bg-emerald-950">
+                  <div className="flex justify-between"><span className="font-semibold">{p.name}</span><span>{p.range} • {p.days} দিন</span></div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-emerald-200/70 dark:bg-emerald-900"><div className="bar-fill h-full rounded-full bg-emerald-500" style={{ width: `${Math.round((p.days / plan.days) * 100)}%` }} /></div>
                 </div>
               ))}
             </div>
             <p className="mt-2 text-xs opacity-60">ডিফল্ট ৬০ দিনের পরিকল্পনায়: দিন ১–৪৫ প্রথম পাঠ, ৪৬–৫৫ রিভিশন, ৫৬–৬০ মডেল পরীক্ষা। অন্য মেয়াদে অনুপাত অনুযায়ী বদলায়।</p>
-          </div>
+          </div></Reveal>
         </div>
       </div>
     </div>

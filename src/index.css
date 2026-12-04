@@ -92,6 +92,74 @@ body {
 @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.5);} 100% { box-shadow: 0 0 0 18px rgba(16,185,129,0);} }
 .pulse-ring { animation: pulseRing 1.6s ease-out infinite; }
 
+/* ============ SaaS Motion System (site-wide) ============
+   One easing curve + duration scale. Transform/opacity only (60fps),
+   no layout shift. All disabled under prefers-reduced-motion. */
+:root {
+  --ease-saas: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+  --dur-slow: 650ms;
+}
+
+/* Scroll-triggered reveals (driven by <Reveal/> in src/lib/motion.tsx) */
+.reveal { opacity: 0; will-change: opacity, transform; transition: opacity var(--dur-slow) var(--ease-saas), transform var(--dur-slow) var(--ease-saas); }
+.reveal-up { transform: translateY(26px); }
+.reveal-left { transform: translateX(-26px); }
+.reveal-scale { transform: scale(.96); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Page transitions (hash routes — keyed wrapper in App.tsx) */
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: pageIn .45s var(--ease-saas) both; }
+
+/* Micro-interactions: buttons, links, cards */
+.btn-motion { transition: transform var(--dur-med) var(--ease-saas), box-shadow var(--dur-med) ease, filter var(--dur-med) ease, background-color var(--dur-med) ease, border-color var(--dur-med) ease; }
+.btn-motion:hover { transform: translateY(-2px); }
+.btn-motion:active { transform: translateY(0) scale(.96); }
+.lift { transition: transform var(--dur-med) var(--ease-saas), box-shadow var(--dur-med) ease; }
+.lift:hover { transform: translateY(-4px); }
+.press { transition: transform var(--dur-fast) var(--ease-saas); }
+.press:active { transform: scale(.97); }
+.nav-link { position: relative; transition: background-color var(--dur-med) ease, color var(--dur-med) ease; }
+.nav-link::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: #10b981; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-med) var(--ease-saas); }
+.nav-link:hover::after { transform: scaleX(1); }
+/* Smooth toggles / checkboxes */
+input[type="checkbox"] { transition: transform var(--dur-fast) var(--ease-saas); accent-color: #059669; }
+input[type="checkbox"]:active { transform: scale(1.25); }
+input, select, textarea { transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease; }
+
+/* Hero headline word-by-word entrance */
+@keyframes wordIn { from { opacity: 0; transform: translateY(.6em) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+.hero-word { display: inline-block; overflow: visible; animation: wordIn .7s var(--ease-saas) both; }
+@keyframes ctaPulse { 0%, 100% { box-shadow: 0 10px 28px -8px rgba(16,185,129,.65), 0 0 0 0 rgba(16,185,129,.45); } 50% { box-shadow: 0 10px 28px -8px rgba(16,185,129,.65), 0 0 0 10px rgba(16,185,129,0); } }
+.cta-pulse { animation: ctaPulse 2.4s ease-in-out infinite; }
+/* Hero parallax layers (transform set from useHeroParallax) */
+.parallax-layer { transition: transform .35s ease-out; will-change: transform; }
+@keyframes orbDrift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14px, -18px); } }
+.orb-drift { animation: orbDrift 9s ease-in-out infinite; }
+
+/* Animated progress rings + bars */
+.ring-anim { transition: stroke-dashoffset .9s var(--ease-saas); }
+@keyframes barGrow { from { width: 0; } }
+.bar-fill { transition: width .9s var(--ease-saas); animation: barGrow .9s var(--ease-saas) both; }
+/* Dashboard stat pop on count-up */
+@keyframes statPop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.stat-pop { animation: statPop .5s var(--ease-saas) both; }
+/* Unlocked badge glow */
+@keyframes badgeGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,.45); } 50% { box-shadow: 0 0 0 8px rgba(212,175,55,0); } }
+.badge-glow { animation: badgeGlow 2.2s ease-in-out infinite; }
+/* Topic rows slide in on hover */
+.row-motion { transition: transform var(--dur-med) var(--ease-saas), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease; }
+.row-motion:hover { transform: translateX(6px); }
+
 @media (prefers-reduced-motion: reduce) {
-  .floaty, .cloud, .spin-slow, .pulse-ring, .fade-up, .hero-gradient, .gold-shimmer { animation: none !important; }
+  html { scroll-behavior: auto; }
+  .floaty, .cloud, .spin-slow, .pulse-ring, .fade-up, .hero-gradient, .gold-shimmer,
+  .reveal, .page-enter, .hero-word, .cta-pulse, .orb-drift, .badge-glow, .stat-pop { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .page-enter { opacity: 1 !important; transform: none !important; }
+  .hero-word { opacity: 1 !important; transform: none !important; }
+  .btn-motion, .lift, .press, .card3d, .row-motion, .ring-anim, .bar-fill, .parallax-layer { transition: none !important; }
+  .card3d:hover, .lift:hover, .btn-motion:hover { transform: none !important; }
 }

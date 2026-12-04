@@ -9,6 +9,8 @@
 **Live site:** https://reduanworksite.github.io/learn-geography-environment-with-reduan/
 **Repo:** https://github.com/reduanworksite/learn-geography-environment-with-reduan (Public, main, GitHub Pages via GitHub Actions — deploy verified successful, homepage + topic page checked loading live on 2026-12-04.)
 
+**Motion update (2026-12-04):** SaaS-style motion system added across the whole site — scroll reveals, page transitions, hero parallax + word-by-word entrance, animated counters/rings/bars, button/card micro-interactions; `prefers-reduced-motion` respected. No content or syllabus data changed.
+
 This is a **Phase 01–07 prototype**, now live as a preview. **Everything labelled PROVISIONAL is provisional.** The full official National University
 B.Sc. (Honours) 2nd Year Geography & Environment syllabus PDF has NOT yet been retrieved.
 See [SYLLABUS_REPORT.md](./SYLLABUS_REPORT.md) for exactly what is verified vs provisional
@@ -37,7 +39,7 @@ and what is still needed (the original official PDF from the user).
 - Map Laboratory & Drawing Studio (Phase 13)
 - Real Google Form / Google Sheet (Phase 17) — the "Submit Study Progress" button is a labelled demo note
 - Monthly analytics & certificates (Phase 18)
-- GitHub Pages deployment (Phase 23 — after approval)
+- GitHub Pages deployment (Phase 23) — ✅ done, site is live (see LIVE section above)
 
 ## Tech
 

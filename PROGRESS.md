@@ -1,6 +1,6 @@
 # PROGRESS — Learn Geography & Environment with Reduan (Prototype, Phases 01–07)
 
-**Updated:** 2026-12-04 · **Status:** ✅ LIVE on GitHub Pages — https://reduanworksite.github.io/learn-geography-environment-with-reduan/ (repo https://github.com/reduanworksite/learn-geography-environment-with-reduan, deploy verified, homepage + topic page checked live). Phases 08+ pending.
+**Updated:** 2026-12-04 · **Status:** ✅ LIVE on GitHub Pages — https://reduanworksite.github.io/learn-geography-environment-with-reduan/ · SaaS motion update (2026-12-04) pushed to main, deploy pending verification. Phases 08+ pending.
 
 ## Per-subject checklist (11 subjects, 112 provisional topics)
 

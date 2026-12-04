@@ -4,6 +4,7 @@ import { LESSONS } from '../data/lessons';
 import { Anim2D } from '../components/Anim2D';
 import { TopicModel3D } from '../components/Models3D';
 import { useProgress } from '../lib/store';
+import { Reveal } from '../lib/motion';
 
 export function TopicPage({ id }: { id: string }) {
   const lesson = LESSONS[id];
@@ -28,7 +29,7 @@ export function TopicPage({ id }: { id: string }) {
         <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-6 dark:bg-amber-950">
           <h1 className="text-2xl font-bold">⏳ এই টপিকের সম্পূর্ণ পাঠ এখনো তৈরি হয়নি</h1>
           <p className="mt-2">এটি প্রোটোটাইপের সীমা: শুধু ২টি টপিকের সম্পূর্ণ পাঠ আছে — <a className="text-emerald-700 underline" href="#/topic/sub-01-t06">নদীর ক্ষয়, বহন ও সঞ্চয়</a> এবং <a className="text-emerald-700 underline" href="#/topic/sub-02-t04">মৌসুমি বায়ু, আর্দ্রতা, মেঘ ও বৃষ্টিপাত</a>। বাকি ১১০টি টপিক Phase 08-এ তৈরি হবে।</p>
-          <a href="#/" className="mt-4 inline-block rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white">← হোমে ফিরুন</a>
+          <a href="#/" className="btn-motion mt-4 inline-block rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white">← হোমে ফিরুন</a>
         </div>
       </div>
     );
@@ -44,12 +45,12 @@ export function TopicPage({ id }: { id: string }) {
     <div>
       <nav className="text-sm opacity-70">🏠 <a href="#/" className="underline">Home</a> → <a href={`#/subject/${subject.id}`} className="underline">{subject.nameBn}</a> → {lesson.titleBn}</nav>
 
-      <header className="mt-3 rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-600 p-6 text-white">
+      <Reveal><header className="mt-3 rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-600 p-6 text-white">
         <p className="text-sm opacity-80">{subject.nameBn} • {subject.code ?? 'কোড যাচাই বাকি'} • PROVISIONAL</p>
         <h1 className="mt-1 text-3xl font-bold">{lesson.titleBn}</h1>
         <p className="font-en text-emerald-100">{lesson.titleEn}</p>
         <p className="mt-2 text-sm">⏱️ আনুমানিক {lesson.durationMin} মিনিট • 🎯 {lesson.examImportance}</p>
-      </header>
+      </header></Reveal>
 
       {/* Objectives */}
       <section className="mt-6">
@@ -64,21 +65,21 @@ export function TopicPage({ id }: { id: string }) {
       </section>
 
       {/* 2D animations */}
-      <section className="mt-8">
+      <Reveal><section className="mt-8">
         <h2 className="text-xl font-bold">🎬 ইন্টার‌্যাক্টিভ 2D অ্যানিমেশন (২টি)</h2>
         <div className="mt-3 grid gap-5 lg:grid-cols-2">
           {lesson.anim2d.map((a, i) => <Anim2D key={i} title={a.title} steps={a.steps} />)}
         </div>
-      </section>
+      </section></Reveal>
 
       {/* 3D model */}
-      <section className="mt-8">
+      <Reveal><section className="mt-8">
         <h2 className="text-xl font-bold">🧊 ইন্টার‌্যাক্টিভ 3D মডেল (১টি)</h2>
         <div className="mt-3"><TopicModel3D kind={lesson.model3d.kind} title={lesson.model3d.title} description={lesson.model3d.description} /></div>
-      </section>
+      </section></Reveal>
 
       {/* Detailed analysis */}
-      <section className="mt-8">
+      <Reveal><section className="mt-8">
         <h2 className="text-xl font-bold">📚 বিস্তারিত বিশ্লেষণ (Detailed Analysis)</h2>
         {lesson.analysis.map((a, i) => (
           <article key={i} className="mt-3 rounded-2xl border border-emerald-100 bg-white p-5 dark:border-emerald-900 dark:bg-slate-900">
@@ -86,16 +87,16 @@ export function TopicPage({ id }: { id: string }) {
             <p className="mt-1 leading-relaxed">{a.body}</p>
           </article>
         ))}
-      </section>
+      </section></Reveal>
 
       {/* Examples */}
-      <section className="mt-8 grid gap-4 md:grid-cols-2">
+      <Reveal><section className="mt-8 grid gap-4 md:grid-cols-2">
         <div className="glass rounded-2xl p-5"><h3 className="font-bold">🇧🇩 বাংলাদেশের উদাহরণ</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm">{lesson.bangladeshExamples.map((e, i) => <li key={i}>{e}</li>)}</ul></div>
         <div className="glass rounded-2xl p-5"><h3 className="font-bold">🌍 আন্তর্জাতিক উদাহরণ</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm">{lesson.internationalExamples.map((e, i) => <li key={i}>{e}</li>)}</ul></div>
-      </section>
+      </section></Reveal>
 
       {/* Key terms + misconceptions */}
-      <section className="mt-8 grid gap-4 md:grid-cols-2">
+      <Reveal><section className="mt-8 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-emerald-200 bg-white p-5 dark:bg-slate-900">
           <h3 className="font-bold">🔑 গুরুত্বপূর্ণ পরিভাষা</h3>
           <dl className="mt-2 space-y-2 text-sm">{lesson.keyTerms.map((k, i) => <div key={i}><dt className="font-bold">{k.bn} <span className="font-en font-normal text-emerald-700">({k.en})</span></dt><dd className="opacity-80">{k.meaning}</dd></div>)}</dl>
@@ -104,10 +105,10 @@ export function TopicPage({ id }: { id: string }) {
           <h3 className="font-bold">⚠️ সাধারণ ভুল ধারণা</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">{lesson.misconceptions.map((m, i) => <li key={i}>{m}</li>)}</ul>
         </div>
-      </section>
+      </section></Reveal>
 
       {/* Exam questions */}
-      <section className="mt-8">
+      <Reveal><section className="mt-8">
         <h2 className="text-xl font-bold">📝 পরীক্ষার প্রশ্ন (Examination Questions)</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border p-5 dark:border-slate-700">
@@ -134,15 +135,15 @@ export function TopicPage({ id }: { id: string }) {
                 {quizDone && <p className={`mt-1 text-sm ${answers[i] === m.answer ? 'text-emerald-700' : 'text-red-600'}`}>{answers[i] === m.answer ? '✅ সঠিক!' : `❌ ভুল — সঠিক: ${m.options[m.answer]}`} — {m.explain}</p>}
               </div>
             ))}
-            <button onClick={() => { setQuizDone(true); if (mcqScore >= 4) addXp(30, 'MCQ-তে ৮০%+'); }} className="mt-3 rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white">উত্তর জমা দাও</button>
+            <button onClick={() => { setQuizDone(true); if (mcqScore >= 4) addXp(30, 'MCQ-তে ৮০%+'); }} className="btn-motion mt-3 rounded-full bg-emerald-600 px-5 py-2 font-semibold text-white">উত্তর জমা দাও</button>
             {quizDone && <p className="mt-2 font-bold">নম্বর: {mcqScore}/৫ {mcqScore >= 4 ? '🎉 ৮০%+ — +30 XP!' : '(৮০%+ পেলে +30 XP)'}</p>}
           </div>
         </div>
-        <button onClick={() => setShowAnswers(s => !s)} className="mt-3 rounded-full border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700">{showAnswers ? 'উত্তর লুকাও' : 'উত্তর দেখাও (আলাদাভাবে)'}</button>
-      </section>
+        <button onClick={() => setShowAnswers(s => !s)} className="btn-motion mt-3 rounded-full border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700">{showAnswers ? 'উত্তর লুকাও' : 'উত্তর দেখাও (আলাদাভাবে)'}</button>
+      </section></Reveal>
 
       {/* References */}
-      <section className="mt-8">
+      <Reveal><section className="mt-8">
         <h2 className="text-xl font-bold">📖 রেফারেন্স সেন্টার (Reference Center)</h2>
         <div className="mt-3 flex gap-2">
           <button onClick={() => setTab('refs')} className={`rounded-full px-4 py-2 text-sm font-semibold ${tab === 'refs' ? 'bg-emerald-600 text-white' : 'border'}`}>Wikipedia ও মুক্ত পাঠ্য</button>
@@ -175,10 +176,10 @@ export function TopicPage({ id }: { id: string }) {
             <p className="mt-1 text-sm">এই টপিকের জন্য কোনো নির্দিষ্ট YouTube ভিডিও এখনো যাচাই করা হয়নি — তাই ভুল লিংক দেওয়া হয়নি। পূর্ণ সংস্করণে (Phase 11) যাচাইকৃত বাংলা ও ইংরেজি ভিডিও যুক্ত হবে। আপাতত Wikipedia ও মুক্ত পাঠ্য ব্যবহার করুন।</p>
           </div>
         )}
-      </section>
+      </section></Reveal>
 
       {/* Completion + progress submission */}
-      <section className="mt-8 rounded-3xl bg-emerald-700 p-6 text-white">
+      <Reveal><section className="mt-8 rounded-3xl bg-emerald-700 p-6 text-white">
         <h2 className="text-xl font-bold">✅ সম্পূর্ণকরণ চেকলিস্ট ও অগ্রগতি জমা</h2>
         <div className="mt-3 grid gap-2 md:grid-cols-2">
           {checklist.map(c => (
@@ -188,13 +189,13 @@ export function TopicPage({ id }: { id: string }) {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button disabled={isDone} onClick={() => completeTopic(id)} className="rounded-full bg-amber-400 px-6 py-3 font-bold text-amber-950 disabled:opacity-50">
+          <button disabled={isDone} onClick={() => completeTopic(id)} className="btn-motion rounded-full bg-amber-400 px-6 py-3 font-bold text-amber-950 disabled:opacity-50">
             {isDone ? '✅ সম্পূর্ণ হয়েছে (+50 XP পাওয়া গেছে)' : '🎉 টপিক সম্পূর্ণ করেছি — +50 XP'}
           </button>
           <a href="#/dashboard" className="rounded-full border border-white px-6 py-3 font-semibold">Submit Study Progress →</a>
         </div>
         <p className="mt-3 text-xs text-emerald-100">📋 Google Forms ট্র্যাকার: প্রোটোটাইপে এটি ডেমো নোট — আসল Google Form (Learn Geography &amp; Environment with Reduan — Daily Study Tracker) এখনো তৈরি হয়নি; Phase 17-এ তৈরি হবে। কোনো জমা এখনো Google Sheets-এ যাচ্ছে না।</p>
-      </section>
+      </section></Reveal>
 
       {/* Prev / Next */}
       <div className="mt-8 flex justify-between gap-3">

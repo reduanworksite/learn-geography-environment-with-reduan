@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ProgressProvider, useProgress, getTheme, saveTheme } from './lib/store';
 import { Intro } from './components/Intro';
+import { CountUp, Reveal } from './lib/motion';
 import { Home } from './pages/Home';
 import { SubjectPage } from './pages/SubjectPage';
 import { TopicPage } from './pages/TopicPage';
@@ -13,7 +14,7 @@ import { SYLLABUS } from './data/syllabus';
 function useHashRoute(): string {
   const [hash, setHash] = useState(() => window.location.hash || '#/');
   useEffect(() => {
-    const on = () => setHash(window.location.hash || '#/');
+    const on = () => { setHash(window.location.hash || '#/'); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -76,21 +77,22 @@ function Shell() {
                 <span className="font-bold leading-tight">Learn Geography &amp;<br className="hidden md:block" /> Environment <span className="text-emerald-700">with Reduan</span></span>
               </a>
               <nav className="ml-auto flex flex-wrap items-center gap-1 text-sm font-semibold">
-                <a href="#/" className="rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🏠 Home</a>
-                <a href="#/dashboard" className="rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">📊 Dashboard</a>
-                <a href="#/planner" className="rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🗓️ Planner</a>
-                <a href="#/timer" className="rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">⏱️ Timer</a>
-                <a href="#/rewards" className="rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🏆 Rewards</a>
-                <span className="rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">⭐ {progress.xp} XP</span>
-                <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="rounded-full border border-emerald-600 px-3 py-1.5" aria-label="Toggle theme">
+                <a href="#/" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🏠 Home</a>
+                <a href="#/dashboard" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">📊 Dashboard</a>
+                <a href="#/planner" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🗓️ Planner</a>
+                <a href="#/timer" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">⏱️ Timer</a>
+                <a href="#/rewards" className="nav-link btn-motion rounded-full px-3 py-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900">🏆 Rewards</a>
+                <span className="rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">⭐ <CountUp value={progress.xp} suffix=" XP" /></span>
+                <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="btn-motion rounded-full border border-emerald-600 px-3 py-1.5" aria-label="Toggle theme">
                   {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
                 </button>
-                <button onClick={() => setShowIntro(true)} className="rounded-full border px-3 py-1.5" title="Show intro again">🌍 Intro</button>
+                <button onClick={() => setShowIntro(true)} className="btn-motion rounded-full border px-3 py-1.5" title="Show intro again">🌍 Intro</button>
               </nav>
             </div>
           </header>
 
           <main className="mx-auto max-w-7xl px-4 py-6">
+            <div key={route} className="page-enter">
             {page === '' && <Home />}
             {page === 'subject' && <SubjectPage id={param} />}
             {page === 'topic' && <TopicPage id={param} />}
@@ -101,15 +103,16 @@ function Shell() {
             {!['', 'subject', 'topic', 'dashboard', 'planner', 'timer', 'rewards'].includes(page) && (
               <p>পাতাটি পাওয়া যায়নি। <a href="#/" className="text-emerald-700 underline">হোমে ফিরুন</a></p>
             )}
+            </div>
           </main>
 
           <footer className="border-t border-emerald-200 bg-gradient-to-br from-[#052e16] via-[#0a3d24] to-[#0f172a] px-4 py-10 text-emerald-100 dark:border-emerald-900">
-            <div className="mx-auto max-w-7xl">
+            <Reveal><div className="mx-auto max-w-7xl">
               <p className="font-bold text-white">Learn Geography &amp; Environment with Reduan</p>
               <p className="text-sm">Developer: Reduan Hossain • জাতীয় বিশ্ববিদ্যালয়, গুরুদয়াল সরকারি কলেজ, কিশোরগঞ্জ • ভূগোল ও পরিবেশ বিভাগ • অনার্স ২য় বর্ষ • সেশন ২০২৪–২০২৫ • গ্রুপ B</p>
               <p className="mt-1 text-sm">দেখে শিখি, বুঝে পড়ি, জ্ঞানের পৃথিবী গড়ি। | Explore the Earth. Understand the Environment. Achieve Excellence.</p>
               <p className="mt-2 text-xs text-emerald-300">🧪 PROTOTYPE — সিলেবাস ও বিষয়বস্তু PROVISIONAL; অফিসিয়াল NU PDF যাচাই বাকি। {SYLLABUS.totals.subjects} বিষয় • {SYLLABUS.totals.topics} টপিক • ২টি সম্পূর্ণ পাঠ।</p>
-            </div>
+            </div></Reveal>
           </footer>
         </>
       )}
