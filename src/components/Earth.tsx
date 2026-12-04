@@ -1,10 +1,44 @@
-import { useMemo, useRef } from 'react' ;
+import { useEffect, useMemo, useRef, useState } from 'react' ;
 import { Canvas, useFrame } from '@react-three/fiber' ;
 import { OrbitControls, Stars } from '@react-three/drei' ;
 import * as THREE from 'three' ;
 
-/** Procedural, stylized Earth texture (NOT a satellite image — drawn continents).
- *  Clearly labelled in the UI as a stylized illustration. */
+/** Real Earth imagery — NASA Blue Marble (public domain), bundled locally in
+ *  public/textures/ so the site works offline. If a texture fails to load,
+ *  the procedural fallback below is used instead. */
+const BASE = import.meta.env.BASE_URL;
+export const EARTH_TEXTURES = {
+  day: `${BASE}textures/earth-day.jpg`,       // NASA Blue Marble, 4096x2048
+  bump: `${BASE}textures/earth-topology.png`, // terrain relief
+  specular: `${BASE}textures/earth-water.png`,// oceans shine, land does not
+  clouds: `${BASE}textures/earth-clouds.png`, // real cloud layer
+};
+
+export type RealEarthTextures = {
+  day: THREE.Texture; bump: THREE.Texture; specular: THREE.Texture; clouds: THREE.Texture;
+} | null;
+
+export function useRealEarthTextures(): RealEarthTextures {
+  const [tex, setTex] = useState<RealEarthTextures>(null);
+  useEffect(() => {
+    let alive = true;
+    const loader = new THREE.TextureLoader();
+    const load = (url: string) => new Promise<THREE.Texture>((res, rej) => loader.load(url, res, undefined, rej));
+    Promise.all([load(EARTH_TEXTURES.day), load(EARTH_TEXTURES.bump), load(EARTH_TEXTURES.specular), load(EARTH_TEXTURES.clouds)])
+      .then(([day, bump, specular, clouds]) => {
+        if (!alive) return;
+        day.colorSpace = THREE.SRGBColorSpace;
+        clouds.colorSpace = THREE.SRGBColorSpace;
+        setTex({ day, bump, specular, clouds });
+      })
+      .catch(() => { /* keep the procedural fallback */ });
+    return () => { alive = false; };
+  }, []);
+  return tex;
+}
+
+/** Procedural fallback texture (stylized illustration) — only used if the
+ *  real NASA textures cannot be loaded. */
 export function makeEarthTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas' );
   c.width = 1024; c.height = 512;
@@ -36,35 +70,71 @@ export function makeEarthTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/** Fresnel atmosphere glow (classic back-side shader, additive). */
+function Atmosphere() {
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: `varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec3 vNormal; void main() { float intensity = pow(0.7 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0); gl_FragColor = vec4(0.3, 0.6, 1.0, 1.0) * intensity; }`,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+    transparent: true,
+  }), []);
+  return (
+    <mesh material={mat}>
+      <sphereGeometry args={[1.9, 64, 64]} />
+    </mesh>
+  );
+}
+
 function EarthMesh({ rotateSpeed = 0.12 }: { rotateSpeed?: number }) {
   const ref = useRef<THREE.Mesh>(null);
-  const tex = useMemo(() => makeEarthTexture(), []);
-  useFrame((_, d) => { if (ref.current) ref.current.rotation.y += d * rotateSpeed; });
+  const cloudsRef = useRef<THREE.Mesh>(null);
+  const real = useRealEarthTextures();
+  const fallback = useMemo(() => makeEarthTexture(), []);
+  useFrame((_, d) => {
+    if (ref.current) ref.current.rotation.y += d * rotateSpeed;
+    if (cloudsRef.current) cloudsRef.current.rotation.y += d * (rotateSpeed * 1.3 + 0.008);
+  });
   return (
-    <mesh ref={ref}>
-      <sphereGeometry args={[1.6, 48, 48]} />
-      <meshStandardMaterial map={tex} roughness={0.9} />
-    </mesh>
+    <group>
+      <mesh ref={ref}>
+        <sphereGeometry args={[1.6, 64, 64]} />
+        {real ? (
+          <meshPhongMaterial
+            map={real.day}
+            bumpMap={real.bump}
+            bumpScale={0.05}
+            specularMap={real.specular}
+            specular={new THREE.Color('#4a4a4a')}
+            shininess={18}
+          />
+        ) : (
+          <meshStandardMaterial map={fallback} roughness={0.9} />
+        )}
+      </mesh>
+      {real && (
+        <mesh ref={cloudsRef}>
+          <sphereGeometry args={[1.64, 64, 64]} />
+          <meshLambertMaterial map={real.clouds} transparent opacity={0.75} depthWrite={false} />
+        </mesh>
+      )}
+      <Atmosphere />
+    </group>
   );
 }
 
 export function EarthCanvas({ height = 420, interactive = true, autoRotate = true }: { height?: number; interactive?: boolean; autoRotate?: boolean }) {
   return (
-    <div style={{ height, width: '100%' }} className="relative overflow-hidden rounded-3xl bg-[#052e16]" >
+    <div style={{ height, width: '100%' }} className="relative overflow-hidden rounded-3xl bg-[#020617]" >
       <Canvas camera={{ position: [0, 0.4, 4.6], fov: 45 }} dpr={[1, 1.75]}>
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[5, 3, 5]} intensity={1.6} />
-        <directionalLight position={[-5, -2, -3]} intensity={0.3} color="#86efac" />
+        <ambientLight intensity={0.35} />
+        <directionalLight position={[5, 2, 5]} intensity={2.4} />
+        <directionalLight position={[-5, -1, -4]} intensity={0.25} color="#93c5fd" />
         <Stars radius={60} depth={40} count={2200} factor={3} fade speed={0.6} />
         <EarthMesh rotateSpeed={autoRotate ? 0.12 : 0} />
-        {/* atmosphere glow */}
-        <mesh>
-          <sphereGeometry args={[1.72, 48, 48]} />
-          <meshBasicMaterial color="#38bdf8" transparent opacity={0.12} side={THREE.BackSide} />
-        </mesh>
         {interactive && <OrbitControls enableZoom enablePan={false} autoRotate={false} />}
       </Canvas>
-      <p className="absolute bottom-2 left-3 text-[11px] text-emerald-100/80" >স্টাইলাইজড পৃথিবী (প্রসিডিউরাল চিত্র — স্যাটেলাইট ছবি নয়) • ঘুরিয়ে দেখুন</p>
+      <p className="absolute bottom-2 left-3 text-[11px] text-sky-100/80" >বাস্তব পৃথিবী — NASA Blue Marble স্যাটেলাইট চিত্র (পাবলিক ডোমেইন) • ঘুরিয়ে দেখুন</p>
     </div>
   );
 }

@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react' ;
+import { useMemo, useRef, useState } from 'react' ;
 import { Canvas, useFrame } from '@react-three/fiber' ;
 import { OrbitControls, Html } from '@react-three/drei' ;
 import * as THREE from 'three' ;
-import { makeEarthTexture } from './Earth' ;
+import { makeEarthTexture, useRealEarthTextures } from './Earth' ;
 
 /* ---------- River valley / meander / delta model ---------- */
 function RiverTerrain() {
@@ -51,14 +51,15 @@ function RiverTerrain() {
 
 /* ---------- Monsoon circulation model ---------- */
 function MonsoonGlobe() {
-  const tex = makeEarthTexture();
+  const real = useRealEarthTextures();
+  const fallback = useMemo(() => makeEarthTexture(), []);
   const arrows = useRef<THREE.Group>(null);
   useFrame((s) => { if (arrows.current) arrows.current.rotation.y = s.clock.elapsedTime * 0.1; });
   return (
     <group>
       <mesh>
         <sphereGeometry args={[1.5, 48, 48]} />
-        <meshStandardMaterial map={tex} roughness={0.9} />
+        <meshStandardMaterial map={real ? real.day : fallback} roughness={0.9} />
       </mesh>
       <group ref={arrows}>
         {/* SW monsoon arrows (cones pointing NE) */}
